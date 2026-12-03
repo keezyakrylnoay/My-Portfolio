@@ -321,12 +321,19 @@
                 </div>
             </div>
 
-            <!-- Card 2: Video Editing -->
+            <!-- Card 2: Video Editing (CDs) -->
             <div class="portfolio-category-card reveal-card" onclick="openVideoGallery()">
                 <div class="folder-preview">
-                    <div class="paper paper-1"><img src="https://img.youtube.com/vi/huMdaLP4AQE/maxresdefault.jpg" alt="TRAUMA"></div>
-                    <div class="paper paper-2"><img src="https://img.youtube.com/vi/V7hw62jBYhA/maxresdefault.jpg" alt="Facing Giants"></div>
-                    <div class="paper paper-3"><img src="https://img.youtube.com/vi/YEcuYZU6I8c/maxresdefault.jpg" alt="Drone"></div>
+                    <!-- The CDs inside the folder -->
+                    <div class="paper paper-1 cd-peek">
+                        <img src="https://img.youtube.com/vi/V7hw62jBYhA/mqdefault.jpg" alt="Facing Giants">
+                    </div>
+                    <div class="paper paper-2 cd-peek">
+                        <img src="https://img.youtube.com/vi/YEcuYZU6I8c/mqdefault.jpg" alt="Drone">
+                    </div>
+                    <div class="paper paper-3 cd-peek">
+                        <img src="https://img.youtube.com/vi/evBot6B2Bt0/mqdefault.jpg" alt="Faith & Community">
+                    </div>
                     
                     <div class="folder-front">
                         <div class="folder-info">
@@ -339,7 +346,7 @@
                     </div>
                 </div>
             </div>
-
+            
             <!-- Card 3: Web Development (CD Peek Style) -->
             <div class="portfolio-category-card reveal-card" onclick="openCustomVideo('V46PpMkb8jI', 'Faith & Fashion Co.', '16-9')">
                 <div class="folder-preview">
@@ -360,16 +367,20 @@
                 </div>
             </div>
 
-            <!-- Card 4: Creative Writing -->
+            <!-- Card 4: Creative Writing (1 CD + 1 Paper) -->
             <div class="portfolio-category-card reveal-card" onclick="openCreativeWritingModal()">
                 <div class="folder-preview">
-                    <!-- Paper 1: TRAUMA Image -->
-                    <div class="paper paper-1"><img src="https://img.youtube.com/vi/huMdaLP4AQE/hqdefault.jpg" alt="TRAUMA Film"></div>
-                    <!-- Paper 2: Vintage Paper Texture -->
-                    <div class="paper paper-2" style="background: #f4ebd8; display: flex; align-items: center; justify-content: center; border: 1px solid #d4c3a3;">
+                    <!-- The CD for TRAUMA -->
+                    <div class="paper paper-1 cd-peek">
+                        <img src="https://img.youtube.com/vi/huMdaLP4AQE/mqdefault.jpg" alt="TRAUMA Film">
+                    </div>
+                    
+                    <!-- The Vintage Paper -->
+                    <div class="paper paper-2" style="background: #f4ebd8; border: 1px solid #d4c3a3; display: flex; align-items: center; justify-content: center;">
                         <i class="fas fa-feather-alt" style="font-size: 4rem; color: #8b5a2b;"></i>
                     </div>
-                    <!-- Paper 3: Moon Icon -->
+                    
+                    <!-- The Moon Paper (Optional, kept for aesthetic) -->
                     <div class="paper paper-3" style="background: #00152b; display: flex; align-items: center; justify-content: center;">
                         <i class="fas fa-moon" style="font-size: 4rem; color: #A5C4E4;"></i>
                     </div>
@@ -385,9 +396,7 @@
                     </div>
                 </div>
             </div>
-
         </div>   
-
 </section> <!-- 🔥 ADD THIS MISSING LINE HERE 🔥 -->
 
     <!-- Experience -->
@@ -495,10 +504,8 @@
                 <li>Location: Mindanao, Philippines</li>
                 <li>LinkedIn: <a href="https://linkedin.com/in/keezya-kryl-bacus-a1190135a" target="_blank" style="color:#A5C4E4; text-decoration:underline;">Connect with me ✉</a></li>
             </ul>
-            <!-- 🔥 CHANGED TO A BUTTON THAT OPENS THE POPUP -->
-            <button class="btn btn-primary" onclick="openContactModal()" style="border: none; cursor: pointer;">I'd Love to Work With You!</button>
-            </div>
-        </div>
+            <!-- 🔥 UPDATED: Added margin-top: 1rem; -->
+            <button class="btn btn-primary" onclick="openContactModal()" style="border: none; cursor: pointer; margin-top: 1rem;">I'd Love to Work With You!</button>        </div>
     </section>
 
 <script src="js/script.js"></script>
@@ -513,11 +520,11 @@
             <!-- 🔥 FORMSPREE ACTION (Replace YOUR_FORM_ID) -->
             <form id="contactForm" action="https://formspree.io/f/myejggjw" method="POST" onsubmit="sendEmail(event)" style="display: flex; flex-direction: column; gap: 1.2rem;">
                 <div style="display: flex; gap: 1rem;">
-                    <input type="text" name="name" id="senderName" placeholder="Your Name" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
-                    <input type="email" name="email" id="senderEmail" placeholder="Your Email" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
+                    <input type="text" name="Name" id="senderName" placeholder="Your Name" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
+                    <input type="email" name="Email" id="senderEmail" placeholder="Your Email" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
                 </div>
-                <input type="text" name="subject" id="emailSubject" placeholder="Subject" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
-                <textarea name="message" id="emailMessage" placeholder="Your Message..." rows="5" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body); resize: none;"></textarea>
+                <input type="text" name="Subject" id="emailSubject" placeholder="Subject" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
+                <textarea name="Message" id="emailMessage" placeholder="Your Message..." rows="5" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body); resize: none;"></textarea>
                 
                 <button type="submit" id="submitBtn" class="btn btn-primary" style="margin-top: 1rem; background: #002c73; color: white; border: none;">Send Message →</button>
             </form>
