@@ -2361,17 +2361,17 @@ section.section-navy { padding: 4rem 0 !important; }
 /* ==========================================
    PORTFOLIO: 2 WIDER FOLDERS PER ROW
 ========================================== */
-#portfolio.container { width: min(1280px, calc(100% - 2rem)); }
+#portfolio.container { width: min(1380px, calc(100% - 2rem)); }
 #portfolio .section-heading { max-width: 1120px; margin-left: auto; margin-right: auto; }
 .portfolio-grid-detailed {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 6rem 3rem !important;
+  gap: 3rem 3rem !important;
   padding-top: 3rem !important;
 }
 .portfolio-category-card { height: 440px !important; }
 .folder-front h3 { font-size: 2.1rem; }
 .folder-front p { font-size: 1rem; }
-@media (min-width: 801px) {
+@media (min-width: 820px) {
   .cd-peek { width: 210px !important; height: 210px !important; }
 }
 @media (max-width: 800px) {

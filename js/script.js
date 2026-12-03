@@ -161,9 +161,10 @@ const videoData = [
     { id: 'YEcuYZU6I8c', title: 'Drone Showcase 1', desc: 'Speed-ramped aerial view', type: '16-9' },
     { id: 'OfZtgRnYhSI', title: 'Drone Showcase 2', desc: 'Smooth drone presentation', type: '16-9' },
     { id: 'evBot6B2Bt0', title: 'Faith & Community', desc: 'Reflective short film', type: '16-9' },
-    { id: 'iUWOZD4MbIo', title: 'Demon Slayer AU', desc: 'Humorous Discord story', type: '9-16' } 
+    { id: 'iUWOZD4MbIo', title: 'Demon Slayer AU', desc: 'Humorous Discord story', type: '9-16' },
+    { id: 'Fr_rHi922JE', title: 'High Performers and Burnout', desc: 'Mixed-Media Captioned & Visual Storytelling', type: '9-16' },   // YouTube Short (vertical)
+    { id: 'N5vHlmKnWY0', title: 'Anxiety as a Warning System', desc: 'Mixed-Media Captioned & Visual Storytelling', type: '16-9' }    // change to '9-16' if it's vertical
 ];
-
 function openVideoGallery() {
     let gridHTML = '';
     videoData.forEach((video, index) => {
