@@ -64,12 +64,14 @@ function openModal(title, description) {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 }
 
 function closeModal(event) {
     const modal = document.getElementById('workModal');
     if (modal) {
         modal.remove(); 
+        document.body.style.overflow = ''; // 🔥 FORCE UNLOCK SCROLL
     }
 }
 
@@ -99,6 +101,7 @@ function openImageGallery(images, title) {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 
     window.__galleryImages = images;
     window.__galleryCurrent = 0;
@@ -147,6 +150,8 @@ function updateGalleryDots() {
 
 function closeGallery() {
     document.getElementById('galleryModal')?.remove();
+    document.body.style.overflow = ''; // 🔥 FORCE UNLOCK SCROLL
+
 }
 
 // --- VIDEO CATEGORY GALLERY ---
@@ -189,10 +194,12 @@ function openVideoGallery() {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 }
 
 function closeVideoGallery() {
     document.getElementById('videoModal')?.remove();
+    document.body.style.overflow = ''; // 🔥 FORCE UNLOCK SCROLL
 }
 
 // --- CLEAN VIDEO PLAYER ---
@@ -222,10 +229,12 @@ function openBigVideo(index) {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 }
 
 function closeBigVideo() {
     document.getElementById('bigVideoModal')?.remove();
+    document.body.style.overflow = ''; // 🔥 UNLOCK
 }
 
 // --- CLEAN VIDEO PLAYER (Old Function for backwards compatibility) ---
@@ -270,10 +279,12 @@ function openExpModal(title, description) {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 }
 
 function closeExpModal() {
     document.getElementById('expModal')?.remove();
+    document.body.style.overflow = ''; // 🔥 FORCE UNLOCK SCROLL
 }
 
 function openLocalVideoModal(title, videoUrl) {
@@ -358,22 +369,14 @@ function openLumeFolders() {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 }
 
 function closeLumeFolders() {
     document.getElementById('lumeFolderModal')?.remove();
+    document.body.style.overflow = ''; // 🔥 UNLOCK
 }
 
-// --- PREVENT BACKGROUND SCROLLING WHEN MODALS ARE OPEN ---
-const bodyObserver = new MutationObserver(() => {
-    const hasModal = document.querySelector('.modal-overlay');
-    if (hasModal) {
-        document.body.style.overflow = 'hidden';
-    } else {
-        document.body.style.overflow = '';
-    }
-});
-bodyObserver.observe(document.body, { childList: true, subtree: true });
 
 // --- TYPEWRITER SEQUENTIAL REVEAL FOR ABOUT ME LIST ---
 document.addEventListener('DOMContentLoaded', () => {
@@ -457,10 +460,12 @@ function openCreativeWritingModal() {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 }
 
 function closeWritingModal() {
     document.getElementById('writingModal').remove();
+    document.body.style.overflow = ''; // 🔥 UNLOCK
 }
 
 
@@ -490,11 +495,13 @@ function openCustomVideo(videoId, title, type) {
 // --- CONTACT FORM MODAL ---
 function openContactModal() {
     document.getElementById('contactModal').classList.add('active');
+    document.body.style.overflow = 'hidden'; // 🔥 LOCK
 }
 
 function closeContactModal() {
     document.getElementById('contactModal').classList.remove('active');
     document.getElementById('contactForm').reset(); // Clears the form
+    document.body.style.overflow = ''; // 🔥 UNLOCK
 }
 
 function sendEmail(event) {
@@ -528,3 +535,36 @@ document.getElementById('contactModal').addEventListener('click', function(e) {
         closeContactModal();
     }
 });
+
+// --- SEND EMAIL VIA FORMSPREE ---
+async function sendEmail(event) {
+    event.preventDefault(); // Stops the page from reloading
+    const form = event.target;
+    const formData = new FormData(form);
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // Change button text while sending
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData, // Must be native FormData, not a plain object[reference:7]
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            alert("Message sent successfully! I will get back to you soon.");
+            closeContactModal();
+            form.reset(); 
+        } else {
+            alert("Oops! There was a problem. Please try again.");
+        }
+    } catch (error) {
+        alert("Network error. Please check your connection.");
+    } finally {
+        submitBtn.textContent = "Send Message →";
+        submitBtn.disabled = false;
+    }
+}

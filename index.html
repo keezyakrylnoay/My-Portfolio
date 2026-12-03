@@ -486,7 +486,6 @@
     <section id="contact" class="section reveal section-navy">
         <div class="container">
             <div class="section-heading">
-                <button class="btn btn-primary" onclick="openContactModal()" style="border: none; cursor: pointer;">I'd Love to Work With You!</button>
                 <h2>Let's Work Together</h2>
             </div>
             <div class="contact-card">
@@ -496,11 +495,11 @@
                 <li>Location: Mindanao, Philippines</li>
                 <li>LinkedIn: <a href="https://linkedin.com/in/keezya-kryl-bacus-a1190135a" target="_blank" style="color:#A5C4E4; text-decoration:underline;">Connect with me ✉</a></li>
             </ul>
-            <a class="btn btn-primary" href="mailto:keezyakrylbacus@gmail.com">I'd Love to Work With You!</a>
+            <!-- 🔥 CHANGED TO A BUTTON THAT OPENS THE POPUP -->
+            <button class="btn btn-primary" onclick="openContactModal()" style="border: none; cursor: pointer;">I'd Love to Work With You!</button>
             </div>
         </div>
     </section>
-</main>
 
 <script src="js/script.js"></script>
 
@@ -509,19 +508,18 @@
         <div class="modal-content" style="max-width: 600px; padding: 3rem; text-align: left; border-radius: 1.5rem;">
             <button class="modal-close" onclick="closeContactModal()">&times;</button>
             <h3 style="font-family: var(--font-heading); font-size: 2.5rem; color: #002c73; font-style: italic; margin-bottom: 0.5rem;">Let's Work Together</h3>
-            <p style="color: var(--color-muted); margin-bottom: 2rem;">Fill out this form and it will open your email app to send it directly to me.</p>
+            <p style="color: var(--color-muted); margin-bottom: 2rem;">Fill out this form and I'll receive your message directly in my inbox.</p>
             
-            <form id="contactForm" onsubmit="sendEmail(event)" style="display: flex; flex-direction: column; gap: 1.2rem;">
+            <!-- 🔥 FORMSPREE ACTION (Replace YOUR_FORM_ID) -->
+            <form id="contactForm" action="https://formspree.io/f/myejggjw" method="POST" onsubmit="sendEmail(event)" style="display: flex; flex-direction: column; gap: 1.2rem;">
                 <div style="display: flex; gap: 1rem;">
-                    <input type="text" id="senderName" placeholder="Your Name" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
-                    <input type="email" id="senderEmail" placeholder="Your Email" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
+                    <input type="text" name="name" id="senderName" placeholder="Your Name" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
+                    <input type="email" name="email" id="senderEmail" placeholder="Your Email" required style="width: 50%; padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
                 </div>
-                <input type="text" id="emailSubject" placeholder="Subject" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
-                <textarea id="emailMessage" placeholder="Your Message..." rows="5" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body); resize: none;"></textarea>
+                <input type="text" name="subject" id="emailSubject" placeholder="Subject" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body);">
+                <textarea name="message" id="emailMessage" placeholder="Your Message..." rows="5" required style="padding: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; font-family: var(--font-body); resize: none;"></textarea>
                 
-                <button type="submit" class="btn btn-primary" style="margin-top: 1rem; background: #002c73; color: white; border: none;">Send Message →</button>
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="margin-top: 1rem; background: #002c73; color: white; border: none;">Send Message →</button>
             </form>
         </div>
     </div>
-</body>
-</html>
