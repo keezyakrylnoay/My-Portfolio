@@ -190,11 +190,51 @@
         <div class="section-heading">
             <h2>My Skills</h2>
         </div>
-        <div class="card-grid services-grid">
-            <article class="info-card reveal-card is-visible"><h3>Organizational Mastery</h3><p>Keeping schedules, files, and workflows structured so nothing falls through the cracks.</p></article>
-            <article class="info-card reveal-card is-visible"><h3>Clear Communication</h3><p>Writing and speaking with precision, warmth, and professionalism in every interaction.</p></article>
-            <article class="info-card reveal-card is-visible"><h3>Time Management</h3><p>Prioritizing tasks efficiently to ensure deadlines are met with calm confidence.</p></article>
-            <article class="info-card reveal-card is-visible"><h3>Sales & E-commerce</h3><p>Supporting online stores with product uploads, order tracking, and lead research.</p></article>
+        <div class="skills-deck">
+            <article class="skill-card" tabindex="0">
+                <div class="skill-inner">
+                    <div class="skill-face skill-front">
+                        <div class="skill-num">01</div>
+                        <h3>Organizational Mastery</h3>
+                    </div>
+                    <div class="skill-face skill-back">
+                        <p>Keeping schedules, files, and workflows structured so nothing falls through the cracks.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="skill-card" tabindex="0">
+                <div class="skill-inner">
+                    <div class="skill-face skill-front">
+                        <div class="skill-num">02</div>
+                        <h3>Clear Communication</h3>
+                    </div>
+                    <div class="skill-face skill-back">
+                        <p>Writing and speaking with precision, warmth, and professionalism in every interaction.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="skill-card" tabindex="0">
+                <div class="skill-inner">
+                    <div class="skill-face skill-front">
+                        <div class="skill-num">03</div>
+                        <h3>Time Management</h3>
+                    </div>
+                    <div class="skill-face skill-back">
+                        <p>Prioritizing tasks efficiently to ensure deadlines are met with calm confidence.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="skill-card" tabindex="0">
+                <div class="skill-inner">
+                    <div class="skill-face skill-front">
+                        <div class="skill-num">04</div>
+                        <h3>Sales &amp; E-commerce</h3>
+                    </div>
+                    <div class="skill-face skill-back">
+                        <p>Supporting online stores with product uploads, order tracking, and lead research.</p>
+                    </div>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -254,7 +294,7 @@
                         <div class="tool-desc">Recording and publishing podcast episodes.</div>
                     </div>
                     <div class="tool-node">
-                        <div class="tool-circle"><span style="font-weight:bold; font-family:var(--font-heading);">K</span></div>
+                        <div class="tool-circle on-dark"><span style="font-weight:bold; font-family:var(--font-heading);">K</span></div>
                         <span class="tool-label">Klaviyo</span>
                         <div class="tool-desc">Currently learning email campaign management.</div>
                     </div>
@@ -499,19 +539,55 @@
             <div class="section-heading">
                 <h2>Let's Work Together</h2>
             </div>
-            <div class="contact-card">
-            <p>I’m available for administrative support, polished creative support, and thoughtful assistance that helps businesses feel more organized and at ease.</p>
-            <ul>
-                <li>Email: keezyakrylbacus@gmail.com</li>
-                <li>WhatsApp: <a href="https://wa.me/639631159835" target="_blank" rel="noopener" style="color:#A5C4E4; text-decoration:underline;">Message me</a></li>
-                <li>Location: Mindanao, Philippines</li>
-            </ul>
-            <!-- 🔥 UPDATED: Added margin-top: 1rem; -->
-                <button class="btn btn-primary" onclick="openContactModal()" style="border: none; cursor: pointer; margin-top: 1rem;">I'd Love to Work With You!</button>        </div>
-            </div> <!-- end contact-card -->
-        </div> <!-- end container -->
+
+            <div class="contact-panel">
+                <div class="contact-main">
+                    <p class="contact-eyebrow">Available for new projects</p>
+                    <h3>Have a project in mind? Let's talk.</h3>
+                    <p>I'm available for administrative support, polished creative support, and thoughtful assistance that helps businesses feel more organized and at ease.</p>
+
+                    <div class="contact-actions">
+                        <button class="btn-contact-primary" onclick="openContactModal()">
+                            <i class="fas fa-envelope"></i> Email Me Your Project
+                        </button>
+                        <a class="btn-contact-ghost" href="https://wa.me/639631159835" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                    <p class="contact-note">Message me directly. I'd love to hear about your project.</p>
+                </div>
+
+                <ul class="contact-details">
+                    <li>
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div><small>Email</small><a href="mailto:keezyakrylbacus@gmail.com">keezyakrylbacus@gmail.com</a></div>
+                    </li>
+                    <li>
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div><small>WhatsApp</small><a href="https://wa.me/639631159835" target="_blank" rel="noopener">Send me a message</a></div>
+                    </li>
+                    <li>
+                        <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                        <div><small>Location</small>Mindanao, Philippines</div>
+                    </li>
+                    <li>
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <small>Time zone</small>
+                            Flexible, happy to adjust to your time zone
+                            <div class="tz-note">Based in the Philippines (UTC+8)</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </section>
 </main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 Keezya Bacus | All rights reserved</p>
+    <p class="footer-verse">To God Be All The Glory</p>
+</footer>
 
     <!-- CONTACT MODAL -->
     <div class="modal-overlay" id="contactModal">
@@ -535,5 +611,6 @@
     </div>
 
 <script src="js/script.js"></script>
+<script src="js/animations.js"></script>
 </body>
 </html>

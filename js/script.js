@@ -541,3 +541,129 @@ async function sendEmail(event) {
         submitBtn.disabled = false;
     }
 }
+
+// ==========================================
+// SCROLL ANIMATIONS
+// ==========================================
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+
+  // If the device has "reduce motion" on, use a soft fade only (no sliding)
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('rv-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+
+  function prep(el, type, delay) {
+    if (reduce) type = 'fade';
+    el.classList.add('rv', 'rv-' + type);
+    el.style.setProperty('--d', (delay || 0) + 's');
+    io.observe(el);
+  }
+
+  function prepAll(selector, type, stagger) {
+    document.querySelectorAll(selector).forEach((el, i) => prep(el, type, i * stagger));
+  }
+
+  // Alternate left/right per ROW of a grid
+  function prepRows(selector, firstDir) {
+    const rows = [];
+    document.querySelectorAll(selector).forEach((el) => {
+      let row = rows.find((r) => Math.abs(r.top - el.offsetTop) < 8);
+      if (!row) { row = { top: el.offsetTop, els: [] }; rows.push(row); }
+      row.els.push(el);
+    });
+    rows.forEach((row, r) => {
+      const left = (r % 2 === 0) === (firstDir === 'left');
+      row.els.forEach((el, i) => prep(el, left ? 'left' : 'right', i * 0.12));
+    });
+  }
+
+  // Headings slide in softly from the left
+  prepAll('.section-heading', 'left-short', 0);
+
+  // About: left card from the left, right card from the right
+  document.querySelectorAll('#about .about-card').forEach((el, i) => prep(el, i === 0 ? 'left' : 'right', 0));
+
+  // Services: alternate left / right per row
+  prepRows('#services .info-card', 'left');
+
+  // Skills: fade in from below
+  prepAll('#skills .skill-card', 'up', 0.12);
+
+  // Tools: each row sweeps in as one line (rope + icons together)
+  const rowDirections = ['row-from-left', 'row-from-right'];   // row 1, row 2
+  document.querySelectorAll('#tools .tool-row').forEach((row, r) => {
+    prep(row, rowDirections[r % 2], 0);
+  });
+  
+  // Portfolio folders: zoom up
+  prepAll('.portfolio-category-card', 'zoom', 0.15);
+
+  // Education fades up
+  prepAll('#education .timeline-item', 'up', 0.12);
+
+  // Language bubbles pop in
+  prepAll('.lang-bubble', 'pop', 0.2);
+
+  // Contact panel fades up
+  document.querySelectorAll('.contact-panel').forEach((el) => prep(el, 'up', 0));
+
+  // ------------------------------------------
+  // EXPERIENCE: soft blur from below, clears as you scroll
+  // ------------------------------------------
+  const expCards = Array.from(document.querySelectorAll('#experience .timeline-item'));
+
+  if (reduce) {
+    expCards.forEach((el, i) => prep(el, 'fade', i * 0.1));
+  } else {
+    let ticking = false;
+
+    function updateScrub() {
+      const vh = window.innerHeight;
+      expCards.forEach((el) => {
+        const lastTy = parseFloat(el.dataset.ty || '0');
+        const top = el.getBoundingClientRect().top - lastTy;   // true position, ignoring our own shift
+        // 0 = card just entering at the bottom of the screen, 1 = card scrolled up into place
+        const p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.4)));
+
+        if (p >= 1) {
+          el.classList.remove('scrubbing');
+          el.style.opacity = '';
+          el.style.filter = '';
+          el.style.transform = '';
+          el.dataset.ty = '0';
+        } else {
+          const ty = (1 - p) * 45;
+          el.classList.add('scrubbing');
+          el.style.opacity = String(0.3 + 0.7 * p);
+          el.style.filter = 'blur(' + ((1 - p) * 10).toFixed(1) + 'px)';
+          el.style.transform = 'translateY(' + ty.toFixed(1) + 'px)';
+          el.dataset.ty = String(ty);
+        }
+      });
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) { requestAnimationFrame(updateScrub); ticking = true; }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateScrub();
+  }
+})();
+
+// Skill cards: tap to flip on touch devices (hover handles desktop)
+if (window.matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.skill-card').forEach((card) => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+  });
+}
