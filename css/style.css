@@ -2139,3 +2139,131 @@ section.section-navy {
 .paper-1 { z-index: 3; }
 .paper-2 { z-index: 2; }
 .paper-3 { z-index: 1; }
+
+/* ==========================================
+   MOBILE FIXES
+========================================== */
+@media (max-width: 900px) {
+
+  /* HERO: stack text above the portrait (it was sitting beside it) */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: 100px 0 0;
+  }
+  .hero-inner {
+    order: 1;
+    width: 100%;
+    padding: 1rem 6% 1.5rem;
+  }
+  .hero-content { max-width: 100%; }
+  .hero-bg-img {
+    order: 2;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    height: auto;
+    max-width: 85%;
+    max-height: 55vh;
+    margin: 0 auto;
+  }
+  .hero-actions { justify-content: center; }
+  .hero-socials { margin-left: 0; }
+
+  /* WORK SAMPLES: show the "hovered" state by default */
+  .portfolio-grid-detailed {
+    gap: 8rem 1.5rem !important;
+    padding-top: 5rem !important;
+  }
+  .portfolio-category-card .paper-1:not(.cd-peek) { transform: translateY(-40px) rotate(-4deg); }
+  .portfolio-category-card .paper-2:not(.cd-peek) { transform: translateY(-60px) rotate(2deg); }
+  .portfolio-category-card .paper-3:not(.cd-peek) { transform: translateY(-80px) rotate(-1deg); }
+  .portfolio-category-card .cd-peek.paper-1 { transform: translateX(-50%) translateY(-70px) rotate(-15deg) scale(1.5) !important; }
+  .portfolio-category-card .cd-peek.paper-2 { transform: translateX(-50%) translateY(-90px) rotate(5deg) scale(1.5) !important; }
+  .portfolio-category-card .cd-peek.paper-3 { transform: translateX(-50%) translateY(-80px) rotate(15deg) scale(1.5) !important; }
+  .portfolio-category-card .folder-front { transform: translateY(20px); }
+  .portfolio-category-card .folder-open-btn { color: #C9A961; opacity: 1; }
+
+  /* CREATIVE WRITING MODAL */
+  #writingModal .writing-modal-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+    padding: 1.25rem !important;
+    height: auto !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;   /* whole body scrolls, header + X stay put */
+  }
+  #writingModal .writing-video-col,
+  #writingModal .writing-story-col {
+    height: auto !important;
+    overflow: visible !important;  /* this was clipping the TRAUMA description */
+  }
+  #writingModal .writing-video-col h4 { font-size: 1.4rem !important; margin-bottom: 0.75rem !important; }
+  #writingModal .writing-video-col p  { font-size: 0.95rem !important; padding-bottom: 0 !important; }
+  #writingModal .writing-story-col { padding: 1.75rem 1.25rem !important; }
+  #writingModal .writing-story-col h4 { font-size: 1.4rem !important; line-height: 1.25 !important; }
+  #writingModal .writing-story-col > div {
+    font-size: 0.95rem !important;
+    line-height: 1.7 !important;
+    text-align: left !important;
+  }
+
+  /* GRAPHICS GALLERY: image on top, arrows underneath */
+  .gallery-modal {
+    width: 94vw !important;
+    padding: 3.5rem 1rem 1.25rem !important;
+  }
+  .gallery-modal h3 { font-size: 1.25rem; text-align: center; }
+  .gallery-wrapper {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 1rem !important;
+    margin: 1rem 0 !important;
+  }
+  .gallery-wrapper img {
+    order: -1;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100% !important;
+    max-height: 55vh !important;
+    object-fit: contain !important;
+  }
+  .gallery-nav {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.1rem !important;
+  }
+
+  /* EXPERIENCE POPUP */
+  .wide-exp-modal {
+    width: 92% !important;
+    padding: 4rem 1.5rem 2rem !important;
+  }
+  .wide-exp-modal h3 {
+    font-size: 1.5rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 1rem !important;
+  }
+  .wide-exp-modal p { font-size: 0.95rem; line-height: 1.6; }
+  .wide-exp-modal ul { padding-left: 1.1rem; margin-top: 0.75rem; }
+  .wide-exp-modal ul li {
+    font-size: 0.95rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  /* EXPERIENCE / EDUCATION CARDS ON THE PAGE */
+  .timeline { padding-left: 1.25rem; margin-left: 0.5rem; }
+  .timeline-item { padding: 1.5rem !important; }
+  .timeline-item::before { left: -1.95rem; top: 1.9rem; }
+  .info-card h3, .timeline-item h3 { font-size: 1.3rem; }
+}
+
+.value-list li::before { color: #8a6a1f; border-color: #C9A961; }
+.marquee-icon { color: #8a6a1f; }

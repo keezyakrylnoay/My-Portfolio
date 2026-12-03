@@ -4,13 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Keezya | Virtual Assistant</title>
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Keezya Kryl Bacus, Virtual Assistant offering administrative support, customer service, graphic design and video editing.">
 
-<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="assets/images/hero-image2.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</noscript>
 </head>
 <body>
 
@@ -38,8 +44,8 @@
 
 <main>
     <!-- Hero Section (Unchanged except for Tagline size via CSS) -->
-    <section id="home" class="hero reveal" aria-labelledby="hero-title">
-        <img src="assets/images/hero-image2.png" alt="Portrait of Keezya" class="hero-bg-img">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+        <img src="assets/images/hero-image2.webp" alt="Portrait of Keezya" class="hero-bg-img" fetchpriority="high" decoding="async">
         <div class="hero-inner container">
             <div class="hero-content">
                 <h1 id="hero-title">
@@ -67,10 +73,6 @@
                         <span class="result-number">10+</span>
                         <span class="result-label">Projects Delivered</span>
                     </div>
-                    <div class="result-item">
-                        <span class="result-number">100%</span>
-                        <span class="result-label">Client Satisfaction</span>
-                    </div>
                 </div>
 
                 <div class="hero-actions">
@@ -79,7 +81,7 @@
                     <div class="hero-socials">
                         <a href="mailto:keezyakrylbacus@gmail.com" aria-label="Email" class="social-icon"><i class="fas fa-envelope"></i></a>
                         <a href="https://www.facebook.com/zycrocc" target="_blank" aria-label="Facebook" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://linkedin.com/in/keezya-kryl-bacus-a1190135a" target="_blank" aria-label="LinkedIn" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/639631159835" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-icon"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
             </div>
@@ -501,14 +503,15 @@
             <p>I’m available for administrative support, polished creative support, and thoughtful assistance that helps businesses feel more organized and at ease.</p>
             <ul>
                 <li>Email: keezyakrylbacus@gmail.com</li>
+                <li>WhatsApp: <a href="https://wa.me/639631159835" target="_blank" rel="noopener" style="color:#A5C4E4; text-decoration:underline;">Message me</a></li>
                 <li>Location: Mindanao, Philippines</li>
-                <li>LinkedIn: <a href="https://linkedin.com/in/keezya-kryl-bacus-a1190135a" target="_blank" style="color:#A5C4E4; text-decoration:underline;">Connect with me ✉</a></li>
             </ul>
             <!-- 🔥 UPDATED: Added margin-top: 1rem; -->
-            <button class="btn btn-primary" onclick="openContactModal()" style="border: none; cursor: pointer; margin-top: 1rem;">I'd Love to Work With You!</button>        </div>
+                <button class="btn btn-primary" onclick="openContactModal()" style="border: none; cursor: pointer; margin-top: 1rem;">I'd Love to Work With You!</button>        </div>
+            </div> <!-- end contact-card -->
+        </div> <!-- end container -->
     </section>
-
-<script src="js/script.js"></script>
+</main>
 
     <!-- CONTACT MODAL -->
     <div class="modal-overlay" id="contactModal">
@@ -530,3 +533,7 @@
             </form>
         </div>
     </div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

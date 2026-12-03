@@ -412,24 +412,23 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(list);
 });
 
-// --- FIXED CREATIVE WRITING MODAL (X Button Restored) ---
+// --- CREATIVE WRITING MODAL ---
 function openCreativeWritingModal() {
     const modalHTML = `
         <div class="modal-overlay active" id="writingModal" onclick="closeWritingModal(event)" style="backdrop-filter: blur(10px); background: rgba(0,0,0,0.8);">
             <div class="modal-content wide-video-modal" onclick="event.stopPropagation()" style="background: #00152b; max-width: 1300px; width: 95%; padding: 0; overflow: hidden; border-radius: 1.5rem; display: flex; flex-direction: column; max-height: 95vh;">
-                
+
                 <!-- Header -->
                 <div style="background: #002c73; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
                     <h3 style="color: white; font-family: var(--font-heading); font-size: 1.5rem; font-style: italic; margin: 0;">Creative Writing & Directing</h3>
-                    <!-- 🔥 FIXED X BUTTON HERE -->
                     <button onclick="closeWritingModal()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">&times;</button>
                 </div>
 
                 <!-- Content Grid -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; overflow: hidden; height: 100%;">
-                    
+                <div class="writing-modal-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; overflow: hidden; height: 100%;">
+
                     <!-- Left Side: The Video -->
-                    <div style="display: flex; flex-direction: column; overflow-y: auto;">
+                    <div class="writing-video-col" style="display: flex; flex-direction: column; overflow-y: auto;">
                         <h4 style="color: #C9A961; font-family: var(--font-heading); font-size: 2rem; font-style: italic; margin-bottom: 1rem;">"TRAUMA" (2023)</h4>
                         <div style="width: 100%; aspect-ratio: 16/9; border-radius: 0.5rem; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); position: relative; flex-shrink: 0;">
                             <iframe style="position: absolute; top: -10%; left: -10%; width: 120%; height: 120%;" src="https://www.youtube.com/embed/huMdaLP4AQE?autoplay=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3" frameborder="0" allowfullscreen></iframe>
@@ -440,12 +439,12 @@ function openCreativeWritingModal() {
                     </div>
 
                     <!-- Right Side: The Story (Vintage Paper) -->
-                    <div style="background: #f4ebd8; border-radius: 1rem; padding: 3rem; box-shadow: inset 0 0 50px rgba(0,0,0,0.1); overflow-y: auto; position: relative; border: 1px solid #d4c3a3;">
-                        
+                    <div class="writing-story-col" style="background: #f4ebd8; border-radius: 1rem; padding: 3rem; box-shadow: inset 0 0 50px rgba(0,0,0,0.1); overflow-y: auto; position: relative; border: 1px solid #d4c3a3;">
+
                         <h4 style="color: #5c3a21; font-family: var(--font-heading); font-size: 2.2rem; font-style: italic; margin-bottom: 1.5rem; text-align: center; border-bottom: 2px solid rgba(139, 105, 74, 0.3); padding-bottom: 1rem;">
                             "To The Moon and Back"
                         </h4>
-                        
+
                         <div style="color: #3e2723; font-family: 'Georgia', serif; line-height: 1.9; font-size: 1.05rem; text-align: justify;">
                             <p style="margin-bottom: 1rem; text-indent: 2rem;">The cold wind blew off salty fragments in my face as I held my face up, eyes staring blankly at the eerie Full Moon...</p>
                             <p style="margin-bottom: 1rem; text-indent: 2rem;">I am standing just a few inches from the sea dike in which mad waves continued to slap...</p>
@@ -460,14 +459,13 @@ function openCreativeWritingModal() {
         </div>
     `;
     document.body.insertAdjacentHTML('beforeend', modalHTML);
-    document.body.style.overflow = 'hidden'; // 🔥 LOCK
+    document.body.style.overflow = 'hidden'; // LOCK
 }
 
 function closeWritingModal() {
-    document.getElementById('writingModal').remove();
-    document.body.style.overflow = ''; // 🔥 UNLOCK
+    document.getElementById('writingModal')?.remove();
+    document.body.style.overflow = ''; // UNLOCK
 }
-
 
 // --- DIRECT VIDEO OPENER (For specific cards) ---
 function openCustomVideo(videoId, title, type) {
@@ -502,31 +500,6 @@ function closeContactModal() {
     document.getElementById('contactModal').classList.remove('active');
     document.getElementById('contactForm').reset(); // Clears the form
     document.body.style.overflow = ''; // 🔥 UNLOCK
-}
-
-function sendEmail(event) {
-    event.preventDefault(); // Stops the page from reloading
-
-    // Get form values
-    const name = document.getElementById('senderName').value;
-    const email = document.getElementById('senderEmail').value;
-    const subject = document.getElementById('emailSubject').value;
-    const message = document.getElementById('emailMessage').value;
-
-    // Your email address
-    const myEmail = "keezyakrylbacus@gmail.com";
-
-    // Format the email body
-    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${message}`;
-
-    // Create the mailto link
-    const mailtoLink = `mailto:${myEmail}?subject=${encodeURIComponent(subject)}&body=${body}`;
-
-    // Open the user's email client
-    window.location.href = mailtoLink;
-
-    // Close the modal
-    closeContactModal();
 }
 
 // Allow clicking outside the form to close it
